@@ -1,0 +1,6 @@
+- name: CCNP Docker Lab Setup
+  hosts: local
+  roles:
+    - docker_network
+    - docker_container
+    - frr_config

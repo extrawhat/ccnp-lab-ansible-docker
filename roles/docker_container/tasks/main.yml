@@ -1,0 +1,27 @@
+- name: Launch FRR routers
+  community.docker.docker_container:
+    name: "{{ item.name }}"
+    image: frrouting/frr
+    networks:
+      - name: "{{ item.net1 }}"
+        ipv4_address: "{{ item.ip1 }}"
+      - name: "{{ item.net2 }}"
+        ipv4_address: "{{ item.ip2 }}"
+    privileged: true
+    state: started
+  loop:
+    - { name: "frr1", net1: "lan1", ip1: "10.1.1.1", net2: "lan2", ip2: "10.1.2.1" }
+    - { name: "frr2", net1: "lan2", ip1: "10.1.2.2", net2: "lan3", ip2: "10.1.3.1" }
+
+- name: Launch host containers
+  community.docker.docker_container:
+    name: "{{ item.name }}"
+    image: alpine
+    command: sleep infinity
+    networks:
+      - name: "{{ item.net }}"
+        ipv4_address: "{{ item.ip }}"
+    state: started
+  loop:
+    - { name: "host1", net: "lan1", ip: "10.1.1.10" }
+    - { name: "host2", net: "lan3", ip: "10.1.3.10" }

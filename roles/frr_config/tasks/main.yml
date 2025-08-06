@@ -1,0 +1,8 @@
+- name: Copy FRR config
+  copy:
+    content: "{{ lookup('template', 'frr.conf.j2') }}"
+    dest: "/etc/frr/frr.conf"
+  delegate_to: "{{ item }}"
+  loop:
+    - frr1
+    - frr2
